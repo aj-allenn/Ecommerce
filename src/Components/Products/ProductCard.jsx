@@ -30,7 +30,7 @@ const ProductCard = ({ product }) => {
       </div>
 
       <p className="mt-2 text-sm text-yellow-500">
-        ⭐ {product.rating}
+         {product.rating}
       </p>
 
       <button className="mt-4 w-full bg-indigo-600 text-white py-2 rounded-lg
