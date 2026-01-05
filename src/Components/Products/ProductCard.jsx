@@ -1,17 +1,23 @@
+import React from "react";
+import { Link } from "react-router-dom";
+
 const ProductCard = ({ product }) => {
-    
-
-
   return (
     <div className="bg-white rounded-xl shadow-md hover:shadow-lg transition p-4
                     flex flex-col items-center text-center">
 
-      <img
-        src={product.thumbnail}
-        alt={product.title}
-        className="w-32 h-32 object-contain mb-4"
-      />
+      {/* ✅ FIXED LINK */}
+      <Link to={`/products/${product.id}`}>
+        <div className="bg-white rounded-xl shadow-lg hover:shadow-2xl border border-gray-200 overflow-hidden transition-all duration-300 hover:scale-105 hover:-translate-y-1">
+          <img
+            src={product.thumbnail}
+            alt={product.title}
+            className="w-32 h-32 object-contain mb-4"
+          />
+        </div>
+      </Link>
 
+      {/* product details */}
       <h2 className="text-lg font-semibold line-clamp-1">
         {product.title}
       </h2>
@@ -30,7 +36,7 @@ const ProductCard = ({ product }) => {
       </div>
 
       <p className="mt-2 text-sm text-yellow-500">
-         {product.rating}
+        ⭐ {product.rating}
       </p>
 
       <button className="mt-4 w-full bg-indigo-600 text-white py-2 rounded-lg
